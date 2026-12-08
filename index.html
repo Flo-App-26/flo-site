@@ -1,64 +1,143 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Flo | Run sheet and autocue for live events</title><meta name="description" content="Flo is a Mac app for live event crews. Import a Word, PDF or Excel run sheet, keep the original, and let the whole crew follow a clear Show view live.">
+<title>Flo · The run sheet that follows the show</title>
+<meta name="description" content="Flo turns the client's Word, PDF or Excel run sheet into a big, calm autocue the whole crew follows live on their phones. Free for 14 days on Mac.">
+<meta name="theme-color" content="#0a0f24">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Flo · The run sheet that follows the show"><meta property="og:description" content="Drop in a run sheet. The whole crew follows live. Free for 14 days on Mac."><meta property="og:image" content="https://flo-app.io/icon-512.png"><meta property="og:url" content="https://flo-app.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<header><a class="logo" href="/"><i></i>Flo</a><nav><a class="hide" href="/#how">How it works</a><a class="hide" href="/#features">Features</a><a href="/#pricing">Pricing</a></nav></header>
-<div class="hero"><div>
-<h1>The run sheet that <em>follows</em> the show.</h1>
-<p class="lead">Drop in the client's Word, PDF or Excel run sheet. Flo keeps the original exactly as sent and gives you a large, calm Show view that the whole crew follows live.</p>
-<div class="btns"><a class="btn" data-dl="arm64" href="https://github.com/Flo-App-26/flo-releases/releases/latest">Download free trial</a><a class="btn ghost" href="#pricing">See pricing</a></div>
-<p class="small">For Mac. 14 days of the full app, no card needed. Crew, producers and clients follow in any browser.</p>
-<p class="small dlnote">For Macs with Apple silicon (M1 or later). Older Intel Mac? <a data-dl="x64" href="https://github.com/Flo-App-26/flo-releases/releases/latest">Download the Intel version</a>. Not sure? Apple menu → About This Mac: "Chip" means Apple silicon, "Processor" means Intel.</p></div>
-<div class="stage" aria-label="Example of Flo's Show view"><div class="clock">19:02</div><div class="arrow"></div><div class="bar"><b></b><b></b><b></b></div>
-<div class="cue">Audio · VO intro</div><p class="line">Welcome to the evening's programme.</p>
-<p class="line now">Ladies and <mark>gentlemen</mark>, welcome to the Innovation Awards, live from Cape Town.</p>
-<p class="line">We trust that you will enjoy this celebration of the very best new ideas.</p><div class="note">Check mic here</div></div></div>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="lights" aria-hidden="true"><i class="l1" data-depth="-0.12"></i><i class="l2" data-depth="0.18"></i><i class="l3" data-depth="-0.3"></i></div>
 
-<section id="how"><h2>Trust the document. Run the show.</h2><p class="sub">Two views of the same file, one tap apart.</p>
-<div class="two"><div class="vs o"><h3>Original</h3><p>A faithful copy of the client's document: fonts, fills, columns and layout as sent, so nobody wonders what was changed.</p>
-<table class="mini"><tr><td>Start</td><td>Subject</td><td>Sound</td></tr><tr><td>08:45</td><td>Opening video</td><td>INTRO_IF2023</td></tr><tr><td>09:00</td><td>Welcome</td><td>VO_5minute</td></tr></table></div>
-<div class="vs s"><h3>Show</h3><p>Large autocue-style text. Only the spoken script is white. Cues, times and notes step back so the presenter reads without hunting.</p></div></div></section>
+<header class="top"><div class="wrap"><div class="bar">
+<a class="logo" href="/"><img src="icon-128.png" alt="" width="34" height="34">Flo</a>
+<nav aria-label="Main"><a class="hide" href="#how">How it works</a><a class="hide" href="#features">Features</a><a href="#pricing">Pricing</a><a class="dl" data-dl="arm64" href="https://github.com/Flo-App-26/flo-releases/releases/latest">Download</a></nav>
+</div></div></header>
 
-<section style="padding-top:0"><h2>Three steps to a live show.</h2><p class="sub">No accounts, no setup in the venue.</p>
-<ol class="steps"><li><b>Import</b><span>Drop in a Word, PDF or Excel run sheet, or start from a Flo template.</span></li>
-<li><b>Share</b><span>Followers scan a QR code or open a link on the venue wifi. Any phone, tablet or laptop.</span></li>
-<li><b>Run</b><span>Scroll at the pace you set, or switch on voice follow and let Flo track the presenter.</span></li></ol></section>
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>The run sheet that follows the show.</h1>
+    <p class="lead">Drop in the client's Word, PDF or Excel run sheet and Flo turns it into a big, calm autocue the whole crew follows live on their phones. No more <b>"which page are we on?"</b></p>
+    <div class="btns">
+      <a class="btn go" data-dl="arm64" href="https://github.com/Flo-App-26/flo-releases/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download free trial</a>
+      <a class="btn soft" href="#pricing">See pricing</a>
+    </div>
+    <p class="fine">14 days of everything, no card needed. Your crew just needs a browser.<br>
+    For Apple silicon Macs (M1 or newer). On an older Intel Mac? <a data-dl="x64" href="https://github.com/Flo-App-26/flo-releases/releases/latest">Grab the Intel version</a>.</p>
+  </div>
 
-<section id="features"><h2>Built for the people in the room.</h2><p class="sub">Everything a show caller, crew member, producer or client needs to stay on the same line.</p>
-<div class="grid">
-<div class="card"><div class="k">Live</div><h3>Everyone on the same line</h3><p>Followers glide with the host in about a second. No refresh, no "which page are we on?".</p></div>
-<div class="card"><div class="k">Voice</div><h3>Voice follow</h3><p>Flo listens to the presenter and moves the script with them. It runs offline on your Mac.</p></div>
-<div class="card"><div class="k">Mark up</div><h3>Notes, highlights and ink</h3><p>Colour highlights, floating notes and freehand ink. Hide them all for the presenter in one click.</p></div>
-<div class="card"><div class="k">Time</div><h3>Clocks and countdowns</h3><p>Time of day or a colour-coded countdown, from five minutes to an hour.</p></div>
-<div class="card"><div class="k">Talk</div><h3>Messages to crew and stage</h3><p>"Please wrap up!" for the presenter. "Standby, ten minutes to coffee" for everyone else. Gone after six seconds.</p></div>
-<div class="card"><div class="k">Prep</div><h3>Templates and show packs</h3><p>Start from a ready-made Word or Excel run sheet. Keep every show's files, notes and markup together.</p></div></div></section>
+  <div class="scene" data-depth="0.06">
+    <div class="show" id="show" role="img" aria-label="Flo's Show view: the current line glows white, a highlighted name has a handwritten note that says check mic here, and crew are following along live">
+      <div class="chrome"><span class="dots"><b></b><b></b><b></b></span><span class="live"><i></i>Live · 6 following</span><span class="clock" id="clk">19:02</span></div>
+      <div class="vp"><div class="track" id="trk">
+        <div class="cue">Audio · VO intro</div>
+        <p class="ln">Good evening, and welcome to the 2026 Innovation Awards.</p>
+        <p class="ln"><mark id="hl">Sam Rivers</mark>, our host for tonight, walks on to the stage.</p>
+        <p class="ln">Tonight we celebrate the very best new ideas from right across the country.</p>
+        <div class="cue">Lighting · LX 14 walk-in</div>
+        <p class="ln">Our first award recognises a team that turned one small idea into something huge.</p>
+        <p class="ln">Let's take a look at this year's finalists.</p>
+      </div><div class="arrow" id="arw"></div></div>
+      <div class="float" id="flt"><div class="note" id="note">Check mic here<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 25 2, 50 9, 98 4"/></svg></div></div>
+      <div class="chip c1" aria-hidden="true"><i>6</i>Crew following live</div>
+      <div class="chip c2" aria-hidden="true"><i>◉</i>Voice follow on</div>
+      <div class="chip c3" aria-hidden="true"><i>▶</i>Lighting desk iPad</div>
+    </div>
+  </div>
+</div>
 
-<section id="pricing"><h2>Try it free, then pick a plan.</h2>
-<p class="sub">Every download includes 14 days of the full app, enough to get through a production. After that, Flo keeps opening, showing and running your run sheets for up to 3 followers. Voice follow, notes, highlights, ink, messages, templates and saving shows need a licence.</p>
-<div class="price">
-<div class="plan"><div class="tag">Monthly</div><div class="amt">US$10<small> / month</small></div><ul><li>Full app while subscribed</li><li>Use on up to 2 Macs</li><li>Cancel any time</li></ul><a class="btn" href="https://buy.polar.sh/polar_cl_Qz8poUkCngPlpT7p1XlZjK0tmCuKxLbEm6iHu0wv7cc">Subscribe</a></div>
-<div class="plan best"><div class="tag">Lifetime</div><div class="amt">US$99<small> once</small></div><ul><li>Pay once, use Flo for good</li><li>Use on up to 2 Macs</li><li>Includes updates</li></ul><a class="btn" href="https://buy.polar.sh/polar_cl_Ap1cxlpC0YqRCyCZbIMNPjBpaPaD0HeEIvbiV15nCK4">Buy lifetime licence</a></div></div>
-<p class="small">Prices in US dollars. Tax is added at checkout where it applies. Payments are handled by Polar. Your licence key arrives by email.</p></section>
+<section id="how"><div class="wrap flip">
+  <div class="flipcopy">
+    <h2>Keep the client's document. Read a better one.</h2>
+    <div class="seg" role="group" aria-label="Choose a view"><span class="pill" id="pill"></span><button type="button" aria-pressed="true" data-v="doc">Original</button><button type="button" aria-pressed="false" data-v="sv">Show</button></div>
+    <p id="flipTxt">Exactly as the client sent it. Fonts, colours, columns, even that slightly wonky table. Nobody wonders what changed.</p>
+  </div>
+  <div class="stagebox">
+    <div class="pane doc" id="pDoc" aria-label="Original view of a run sheet">
+      <div class="dh">Innovation Awards · Run sheet v7</div><div class="dm">Thursday 12 March · Great Hall</div>
+      <table><tr><td>Time</td><td>Item</td><td>Sound</td><td>Lighting</td></tr>
+      <tr><td>18:45</td><td>Doors open, walk-in loop</td><td>WALKIN_01</td><td>LX 10</td></tr>
+      <tr><td>19:00</td><td>VO intro, host to stage</td><td>VO_INTRO</td><td>LX 14</td></tr>
+      <tr><td>19:04</td><td>Host welcome and housekeeping</td><td>Mic 3</td><td>LX 15</td></tr>
+      <tr><td>19:10</td><td>Finalists video</td><td>VT_02</td><td>LX 20</td></tr></table>
+    </div>
+    <div class="pane sv off" id="pSv" aria-label="Show view of the same run sheet">
+      <span class="tm">19:00</span><div class="cue">Audio · VO intro</div>
+      <p class="ln">Good evening, and welcome to the 2026 Innovation Awards.</p>
+      <p class="ln now">Please give a warm welcome to our host for the evening, Sam Rivers!</p>
+      <p class="ln">Tonight we celebrate the very best new ideas.</p>
+    </div>
+  </div>
+</div></section>
 
-<section><div class="cta"><h2>Try Flo on your next show.</h2><p>Download it, bring your own run sheet and see it live in minutes.</p><a class="btn" data-dl="arm64" href="https://github.com/Flo-App-26/flo-releases/releases/latest">Download for Mac</a>
-<p class="small" style="margin-top:14px">Apple silicon (M1 or later). <a data-dl="x64" href="https://github.com/Flo-App-26/flo-releases/releases/latest" style="color:#2fd4c0">Intel Mac version</a></p>
-<p class="small" style="margin-top:16px">Questions? <a href="mailto:hello@flo-app.io" style="color:#2fd4c0">hello@flo-app.io</a></p></div></section>
-<footer><span>© 2026 Flo · Michael Rawdon Fynn, Queensland, Australia · <a href="mailto:hello@flo-app.io">hello@flo-app.io</a></span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></span></footer>
-</div><script>
-// Point the download links straight at the newest .dmg files in flo-releases.
-// If GitHub can't be reached, the links stay on the release page.
-(function(){
-  fetch('https://api.github.com/repos/Flo-App-26/flo-releases/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
-  .then(function(r){return r.ok?r.json():null}).then(function(rel){
-    if(!rel||!rel.assets)return;
-    var url={};
-    rel.assets.forEach(function(a){
-      if(!/\.dmg$/i.test(a.name))return;
-      if(/arm64/i.test(a.name))url.arm64=a.browser_download_url; else url.x64=a.browser_download_url;
-    });
-    document.querySelectorAll('[data-dl]').forEach(function(el){var u=url[el.getAttribute('data-dl')];if(u)el.href=u;});
-  }).catch(function(){});
-})();
-</script>
+<section><div class="wrap">
+  <h2>Three steps and you're live.</h2>
+  <p class="sub">No accounts, no venue IT, no fuss.</p>
+  <div class="stepsbox"><svg class="wave" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#2ad0c4"/><stop offset="1" stop-color="#3a7ff0"/></linearGradient></defs><path d="M0 20 C 80 -6, 160 46, 250 20 S 420 -6, 500 20 S 670 46, 750 20 S 920 -6, 1000 20"/></svg>
+  <ol class="steps">
+    <li><div class="n">1</div><div><h3>Drop it in</h3><p>Word, PDF or Excel, straight from the client's email. Or start from one of Flo's run sheet templates.</p></div></li>
+    <li><div class="n">2</div><div><h3>Share it</h3><p>Your crew scan a QR code on the venue wifi. Any phone, tablet or laptop, nothing to install.</p></div></li>
+    <li><div class="n">3</div><div><h3>Run the show</h3><p>Scroll at your own pace, or switch on voice follow and let Flo keep up with the presenter.</p></div></li>
+  </ol></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>Made for the people in the room.</h2>
+  <p class="sub">Show callers, crew, producers, presenters, and the client hovering at the back of the room. Everyone stays on the same line.</p>
+  <div class="bento">
+    <div class="tile w4"><div class="viz" aria-hidden="true"><div class="devs">
+      <div class="dev lap"><div class="sc"><i class="rl" style="top:22px"></i><i class="rl now" style="top:36px"></i><i class="rl" style="top:50px"></i><i class="rl" style="top:64px"></i><i class="rl" style="top:78px"></i><i class="rl" style="top:92px"></i></div><i class="ar" style="top:32px"></i></div>
+      <div class="dev tab"><div class="sc"><i class="rl" style="top:24px"></i><i class="rl now" style="top:38px"></i><i class="rl" style="top:52px"></i><i class="rl" style="top:66px"></i><i class="rl" style="top:80px"></i><i class="rl" style="top:94px"></i></div><i class="ar" style="top:34px"></i></div>
+      <div class="dev ph"><div class="sc"><i class="rl" style="top:22px"></i><i class="rl now" style="top:36px"></i><i class="rl" style="top:50px"></i><i class="rl" style="top:64px"></i><i class="rl" style="top:78px"></i><i class="rl" style="top:92px"></i></div><i class="ar" style="top:32px"></i></div>
+      <div class="dev ph"><div class="sc"><i class="rl" style="top:22px"></i><i class="rl now" style="top:36px"></i><i class="rl" style="top:50px"></i><i class="rl" style="top:64px"></i><i class="rl" style="top:78px"></i><i class="rl" style="top:92px"></i></div><i class="ar" style="top:32px"></i></div>
+    </div></div>
+    <h3>Everyone on the same line</h3><p>Followers glide along with the host in about a second. Phones, tablets, laptops. No refreshing, no hunting, no shouting page numbers.</p></div>
+
+    <div class="tile"><div class="viz" aria-hidden="true"><div class="wavebars" id="vbars"></div></div>
+    <h3>Voice follow</h3><p>Flo listens to the presenter and scrolls with them. It all happens on your Mac.</p></div>
+
+    <div class="tile"><div class="viz" aria-hidden="true"><div class="cd" id="cd">04:59</div></div>
+    <h3>Countdowns that pulse</h3><p>Time of day, a countdown, or "finish at 3:45" and Flo does the maths.</p></div>
+
+    <div class="tile w4"><div class="viz" aria-hidden="true"><div class="msg">Please wrap up!</div><div class="msg2">Standby crew, ten minutes to coffee</div></div>
+    <h3>A quiet word, or a loud one</h3><p>Send "Please wrap up!" to the presenter, or a heads-up to the whole crew. Urgent or subtle, your call.</p></div>
+
+    <div class="tile w3"><div class="viz" aria-hidden="true"><svg class="ink" viewBox="0 0 320 120" width="100%" height="120" preserveAspectRatio="xMinYMid meet"><text x="18" y="70" fill="#e9eeff" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="28">Cue walk-in music</text><path d="M112 44 C 170 24, 262 28, 270 56 C 276 84, 180 94, 120 86 C 84 80, 88 52, 140 44" stroke="#ffe14d" stroke-width="4"/><path d="M20 84 C 60 90, 90 80, 112 86" stroke="#2ad0c4" stroke-width="4"/><path d="M286 30 l 14 -14 M294 34 l 18 -4" stroke="#ff4d5e" stroke-width="4"/></svg></div>
+    <h3>Scribble all over it</h3><p>Highlights, thought-bubble notes and freehand ink with a finger or Apple Pencil. Hide the lot from the presenter in one click.</p></div>
+
+    <div class="tile w3"><div class="viz" aria-hidden="true"><div class="mir"><span>Welcome</span><em>⟷</em><span>Welcome</span></div></div>
+    <h3>Ready for prompter glass</h3><p>Mirror the presenter view sideways or upside down for a proper autocue rig. Show packs, templates and keep-awake for iPads are in there too.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>Free for 14 days. Then pick your plan.</h2>
+  <div class="trial"><span class="big">14</span><div><b>days of everything</b><p>Every download is the full app for two weeks, no card needed. After that, Flo drops to Lite: it still opens and runs your shows for up to 3 followers. Voice follow, notes, ink, messages, templates and saved shows come back with a licence.</p></div></div>
+  <div class="price">
+    <div class="plan"><h3>Monthly</h3><div class="amt">US$10<small> / month</small></div>
+      <ul><li>The full app while you're subscribed</li><li>Use it on up to 2 Macs</li><li>Cancel any time</li></ul>
+      <a class="btn soft" href="https://buy.polar.sh/polar_cl_Qz8poUkCngPlpT7p1XlZjK0tmCuKxLbEm6iHu0wv7cc">Subscribe monthly</a></div>
+    <div class="plan best"><span class="badge">Best value</span><h3>Lifetime</h3><div class="amt">US$99<small> once</small></div>
+      <ul><li>Pay once, keep it for good</li><li>Use it on up to 2 Macs</li><li>12 months of updates included</li></ul>
+      <a class="btn go" href="https://buy.polar.sh/polar_cl_Ap1cxlpC0YqRCyCZbIMNPjBpaPaD0HeEIvbiV15nCK4">Buy lifetime</a></div>
+  </div>
+  <p class="fine">Prices in US dollars, plus tax where it applies. Checkout is handled by Polar, and your licence key lands in your inbox straight away.</p>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+  <svg class="bigwave" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 C 90 20, 160 170, 250 100 S 420 20, 500 100 S 670 170, 750 100 S 920 20, 1000 100"/></svg>
+  <h2>Your next show deserves Flo.</h2>
+  <p class="sub">Download it, drop in a run sheet and watch your crew follow along in about two minutes.</p>
+  <div class="btns"><a class="btn go" data-dl="arm64" href="https://github.com/Flo-App-26/flo-releases/releases/latest">Download for Mac</a><a class="btn soft" href="mailto:hello@flo-app.io">Say hello</a></div>
+  <p class="fine">Apple silicon (M1 or newer). <a data-dl="x64" href="https://github.com/Flo-App-26/flo-releases/releases/latest">Intel Mac version</a></p>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><div class="row">
+  <a class="logo" href="/"><img src="icon-128.png" alt="" width="26" height="26">Flo</a>
+  <span>Made for live events in Queensland, Australia. © 2026 Flo</span>
+  <nav aria-label="Footer"><a href="mailto:hello@flo-app.io">hello@flo-app.io</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></nav>
+</div></div></footer>
+<script src="site.js"></script>
 </body></html>
