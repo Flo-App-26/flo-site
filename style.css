@@ -52,3 +52,4 @@ h3{font-family:var(--font-d);margin:0 0 8px}
 .doc a,.lead a{color:var(--accent2)}
 footer{color:var(--dim);font-size:14px;padding:10px 0 40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}footer a{color:var(--dim)}
 @media(max-width:820px){.hero,.two,.price{grid-template-columns:1fr}.grid,.steps{grid-template-columns:1fr}nav a.hide{display:none}.hero{padding-top:20px}}
+.dlnote{margin-top:6px}.dlnote a{color:inherit;text-decoration:underline;text-underline-offset:2px}.dlnote a:hover{color:var(--fg)}
