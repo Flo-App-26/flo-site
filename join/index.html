@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Join a show · Flo</title>
+<meta name="description" content="Type the show code from your host to follow the run sheet live in Flo.">
+<meta name="theme-color" content="#0a0f24">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .join{min-height:100svh;display:grid;place-items:center;padding:24px 16px}
+  .jcard{width:min(460px,100%);text-align:center;padding:34px 28px 30px;border-radius:28px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .jcard .logo{justify-content:center;margin-bottom:18px}
+  .jcard h1{font-size:clamp(28px,7vw,38px);margin:0 0 8px}
+  .jcard p{color:var(--dim);margin:0 0 22px;font-size:16px;line-height:1.5}
+  #code{width:100%;box-sizing:border-box;text-align:center;font:800 clamp(30px,9vw,42px)/1 var(--font-d);letter-spacing:.18em;text-transform:uppercase;padding:16px 10px;border-radius:18px;background:rgba(0,0,0,.35);border:2px solid var(--line);color:#fff;outline:none}
+  #code:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(42,208,196,.2)}
+  #go{width:100%;margin-top:14px;justify-content:center}
+  #msg{min-height:24px;margin-top:16px;font-size:15px;color:var(--dim)}
+  #msg.err{color:#ffb4bd} #msg.ok{color:#9ff0e8}
+  .jfine{margin-top:22px;font-size:13px;color:var(--dim)}
+</style></head><body>
+<main class="join"><div class="jcard">
+  <a class="logo" href="/"><img src="/icon-128.png" alt="" width="34" height="34">Flo</a>
+  <h1>Join a show</h1>
+  <p>Type the show code from your host. You'll need to be on the venue's wifi.</p>
+  <form id="f" autocomplete="off"><input id="code" maxlength="16" inputmode="text" autocapitalize="characters" spellcheck="false" aria-label="Show code" placeholder="CODE" required>
+  <button class="btn go" id="go" type="submit">Join</button></form>
+  <div id="msg" role="status" aria-live="polite"></div>
+  <p class="jfine">Have the Flo app on iPhone or iPad? Type the same code in its finder.</p>
+</div></main>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); }, input = $('#code'), msg = $('#msg');
+  var norm = function (c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9-]/g, ''); };
+  var say = function (t, cls) { msg.textContent = t; msg.className = cls || ''; };
+  input.addEventListener('input', function () { input.value = norm(input.value); });
+  var q = new URLSearchParams(location.search).get('c') || new URLSearchParams(location.search).get('code');
+  if (q) { input.value = norm(q); setTimeout(go, 0); }
+  $('#f').addEventListener('submit', function (e) { e.preventDefault(); go(); });
+  // prefer the usual venue-network ranges if the Mac is on more than one network
+  function pick(urls) { var rank = function (u) { return /\/\/192\.168\./.test(u) ? 0 : /\/\/10\./.test(u) ? 1 : /\/\/172\./.test(u) ? 2 : /\.local:/.test(u) ? 4 : 3; }; return urls.slice().sort(function (a, b) { return rank(a) - rank(b); })[0]; }
+  function go() {
+    var code = norm(input.value); if (code.length < 4) { say('Codes are at least 4 letters or numbers.', 'err'); return; }
+    say('Looking for ' + code + '…'); $('#go').disabled = true;
+    fetch('/codes.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (cfg) {
+      if (!cfg.api) throw new Error('Show codes are coming soon. Ask your host for the address or QR code.');
+      return fetch(cfg.api.replace(/\/+$/, '') + '/v1/find?code=' + encodeURIComponent(code), { cache: 'no-store' });
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      $('#go').disabled = false;
+      if (j.found && j.urls && j.urls.length) {
+        say('Found ' + (j.name || code) + '. Opening…', 'ok');
+        location.href = pick(j.urls);
+      } else if (j.known) say('That show isn’t running right now. Check the host has the run sheet open.', 'err');
+      else say('No show with that code. Check the spelling with your host.', 'err');
+    }).catch(function (e) { $('#go').disabled = false; say(e && e.message && /coming soon/.test(e.message) ? e.message : 'Couldn’t look that up. Check you’re online and try again.', 'err'); });
+  }
+})();
+</script>
+</body></html>
