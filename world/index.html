@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flo around the world</title>
+<meta name="description" content="Where Flo is being used: an anonymous count of devices by country and city.">
+<meta name="theme-color" content="#0a0f24">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .world{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+  .whead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+  .world h1{font-size:clamp(30px,6vw,52px);line-height:1.05;margin:18px 0 6px;letter-spacing:-.02em}
+  .world .lede{color:var(--dim);max-width:60ch;margin:0}
+  .stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:26px}
+  .globe{position:relative;aspect-ratio:1;width:100%;max-width:620px;justify-self:center;cursor:grab;touch-action:none}
+  .globe:active{cursor:grabbing}
+  .globe svg{width:100%;height:100%;display:block;overflow:visible}
+  .sea{fill:#0f1733;stroke:rgba(90,209,255,.25);stroke-width:1}
+  .grat{fill:none;stroke:rgba(176,196,255,.07);stroke-width:.6}
+  .land{stroke:rgba(10,15,36,.9);stroke-width:.5}
+  .halo{fill:none;stroke:rgba(42,208,196,.18);stroke-width:18;filter:blur(10px)}
+  .dot{fill:var(--teal)} .dot.live{fill:var(--hl)}
+  .ring{fill:none;stroke:var(--hl);stroke-width:1.6;opacity:0}
+  .tip{position:absolute;pointer-events:none;padding:6px 10px;border-radius:10px;background:rgba(13,19,44,.92);border:1px solid var(--line);font-size:13px;white-space:nowrap;transform:translate(-50%,-130%);opacity:0;transition:opacity .15s}
+  .nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .num{padding:16px 18px;border-radius:18px;background:var(--glass);border:1px solid var(--line)}
+  .num b{display:block;font:800 clamp(28px,4.6vw,40px)/1.05 var(--font-d);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .num span{color:var(--dim);font-size:14px}
+  .num.big{grid-column:span 2} .num.big b{font-size:clamp(40px,8vw,64px);color:var(--teal)}
+  .countries{margin-top:18px}
+  .countries h2{font-size:18px;margin:0 0 8px}
+  .crow{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+  .crow i{font-style:normal;font-size:20px;line-height:1}
+  .bar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--sky));margin-top:4px;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .crow small{color:var(--dim);font-variant-numeric:tabular-nums}
+  .fine{color:var(--dim);font-size:13.5px;max-width:70ch;margin-top:34px}
+  .state{color:var(--dim);font-size:14px;min-height:20px}
+  @media(max-width:820px){.stage{grid-template-columns:1fr}.globe{max-width:480px}}
+  @media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style></head><body>
+<main class="world">
+  <div class="whead"><a class="logo" href="/"><img src="/icon-128.png" alt="" width="34" height="34">Flo</a></div>
+  <h1>Flo around the world</h1>
+  <p class="lede">Every dot is a city where Flo has been running shows. Yellow ones have opened Flo in the last hour. Drag the globe to spin it.</p>
+  <div class="stage">
+    <div class="globe" id="globe"><svg id="svg" viewBox="0 0 600 600" role="img" aria-label="Globe showing where Flo is used"></svg><div class="tip" id="tip"></div></div>
+    <div>
+      <div class="nums">
+        <div class="num big"><b id="nMonth">–</b><span>days of Flo use in the last 30 days (each device counts once a day)</span></div>
+        <div class="num"><b id="nToday">–</b><span>devices today</span></div>
+        <div class="num"><b id="nWeek">–</b><span>days of use this week</span></div>
+        <div class="num"><b id="nInstalls">–</b><span>first opens, all time</span></div>
+        <div class="num"><b id="nDl">–</b><span>Mac downloads</span></div>
+      </div>
+      <div class="countries"><h2>Countries this month</h2><div id="clist"></div><div class="state" id="state">Loading…</div></div>
+    </div>
+  </div>
+  <p class="fine">How this is counted: each Flo app sends one anonymous message a day saying it was used. The count service keeps only a number per day and city, worked out from the connection. It never stores the address, a name, a device ID or anything about the show. A city appears only once at least three devices have used Flo there; quieter places count towards their country. Anyone can switch it off in Flo's menu. See the <a href="/privacy.html">privacy page</a>.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+(async function () {
+  const $ = s => document.querySelector(s), q = new URLSearchParams(location.search);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const flag = cc => /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc].map(c => 127397 + c.charCodeAt(0))) : '🌐';
+  let names; try { names = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
+  const cname = cc => { try { return names ? names.of(cc) : cc; } catch (e) { return cc; } };
+  const countUp = (el, n) => { if (still || !n) { el.textContent = (n || 0).toLocaleString(); return; } const t0 = performance.now(), d = 1400;
+    const f = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(n * e).toLocaleString(); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+
+  // ---- globe
+  const svg = d3.select('#svg'), W = 600, R = 270;
+  const proj = d3.geoOrthographic().scale(R).translate([W / 2, W / 2]).clipAngle(90).rotate([-140, 20]);
+  const path = d3.geoPath(proj);
+  svg.append('circle').attr('class', 'halo').attr('cx', W / 2).attr('cy', W / 2).attr('r', R);
+  svg.append('path').datum({ type: 'Sphere' }).attr('class', 'sea');
+  svg.append('path').datum(d3.geoGraticule10()).attr('class', 'grat');
+  const gLand = svg.append('g'), gDots = svg.append('g');
+  let world = null; try { world = await (await fetch('countries-110m.json')).json(); } catch (e) {}   // Natural Earth via world-atlas
+  const lands = world ? topojson.feature(world, world.objects.countries).features : [];
+  // world-atlas ids are ISO numeric; map the two-letter codes we get back through a small lookup
+  const toNum = await fetch('a2n.json').then(r => r.json()).catch(() => ({}));
+  gLand.selectAll('path').data(lands).join('path').attr('class', 'land');
+
+  // ---- numbers
+  let api = q.get('api'); if (!api) { try { api = (await (await fetch('/codes.json', { cache: 'no-store' })).json()).api; } catch (e) {} }
+  let st = null; try { st = await (await fetch(String(api).replace(/\/+$/, '') + '/v1/stats', { cache: 'no-store' })).json(); } catch (e) {}
+  if (!st) { $('#state').textContent = 'The count isn’t reachable right now. Try again in a minute.'; st = { cities: [], countries: [] }; }
+  else $('#state').textContent = st.countries.length ? '' : 'No devices counted yet. The first ones will appear here.';
+  countUp($('#nMonth'), st.month); countUp($('#nToday'), st.today); countUp($('#nWeek'), st.week); countUp($('#nInstalls'), st.installs);
+  fetch('https://api.github.com/repos/Flo-App-26/flo-releases/releases?per_page=100').then(r => r.json()).then(rs => {
+    let n = 0; for (const r of rs || []) for (const a of r.assets || []) if (/\.dmg$/i.test(a.name)) n += a.download_count || 0; countUp($('#nDl'), n);
+  }).catch(() => { $('#nDl').textContent = '–'; });
+
+  const top = (st.countries || []).filter(c => c.country !== 'XX').slice(0, 8), max = Math.max(1, ...top.map(c => c.active));
+  $('#clist').innerHTML = top.map(c => '<div class="crow"><i>' + flag(c.country) + '</i><div>' + cname(c.country) + '<div class="bar" style="--w:' + (c.active / max) + '"></div></div><small>' + c.active.toLocaleString() + '</small></div>').join('');
+  requestAnimationFrame(() => document.querySelectorAll('.bar').forEach(b => b.style.transform = 'scaleX(' + b.style.getPropertyValue('--w') + ')'));
+
+  // countries glow by how busy they are
+  const busy = {}; for (const c of st.countries || []) busy[toNum[c.country]] = c.active;
+  const cmax = Math.max(1, ...Object.values(busy));
+  const shade = d3.scaleSequential([0, 1], t => d3.interpolateRgb('#1d2a55', '#2ad0c4')(t));
+  gLand.selectAll('path').attr('fill', d => busy[d.id] ? shade(0.35 + 0.65 * Math.sqrt(busy[d.id] / cmax)) : '#1a2347');
+
+  const cities = st.cities || [], rmax = Math.max(1, ...cities.map(c => c.active));
+  const dots = gDots.selectAll('g').data(cities).join('g');
+  dots.append('circle').attr('class', 'ring');
+  dots.append('circle').attr('class', d => 'dot' + (d.recent ? ' live' : '')).attr('r', d => 3 + 7 * Math.sqrt(d.active / rmax));
+  const tip = $('#tip');
+  dots.on('pointerenter', (e, d) => { tip.textContent = d.city + ', ' + cname(d.country) + ' · ' + d.active.toLocaleString(); tip.style.opacity = 1; })
+      .on('pointermove', e => { const r = $('#globe').getBoundingClientRect(); tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; })
+      .on('pointerleave', () => { tip.style.opacity = 0; });
+
+  function draw(t) {
+    svg.selectAll('.sea,.grat').attr('d', path); gLand.selectAll('path').attr('d', path);
+    const c = proj.invert([W / 2, W / 2]);
+    dots.attr('display', d => d3.geoDistance([d.lon, d.lat], c) < Math.PI / 2 ? null : 'none')
+        .attr('transform', d => { const p = proj([d.lon, d.lat]); return 'translate(' + p[0] + ',' + p[1] + ')'; });
+    if (!still && t != null) dots.select('.ring').filter(d => d.recent).attr('r', d => 4 + ((t / 40 + d.lon) % 40) * .7).attr('opacity', d => 1 - ((t / 40 + d.lon) % 40) / 40);
+  }
+  // start over the busiest place, then turn slowly
+  if (cities[0]) proj.rotate([-cities[0].lon, -Math.max(-40, Math.min(40, cities[0].lat))]);
+  else if (top[0] && lands.length) { const f = lands.find(l => l.id === toNum[top[0].country]); if (f) { const c = d3.geoCentroid(f); proj.rotate([-c[0], -c[1]]); } }
+  let drag = false, last = performance.now();
+  d3.select('#globe').call(d3.drag().on('start', () => { drag = true; }).on('drag', e => { const r = proj.rotate(); proj.rotate([r[0] + e.dx * .35, Math.max(-60, Math.min(60, r[1] - e.dy * .35))]); draw(); }).on('end', () => { drag = false; }));
+  draw(0);
+  if (!still) d3.timer(t => { const now = performance.now(), dt = now - last; last = now; if (!drag) { const r = proj.rotate(); proj.rotate([r[0] + dt * .006, r[1]]); } draw(t); });
+})();
+</script>
+</body></html>
