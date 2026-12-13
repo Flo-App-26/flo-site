@@ -233,3 +233,10 @@ footer nav{display:flex;gap:20px}footer a{color:var(--dim);text-decoration:none}
 .dlrow h3{margin:0 0 6px;font-size:19px}
 .dlrow p{margin:0;color:var(--dim);font-size:15px;line-height:1.5;max-width:52ch}
 .dlrow .btn{flex:none;white-space:nowrap}
+
+/* venue licence card on the pricing section */
+.plan.venuel{max-width:820px;margin-top:18px;display:grid;grid-template-columns:1fr 1.2fr;gap:8px 30px;align-items:start}
+.plan.venuel ul{margin:4px 0 0} .plan.venuel .btn{grid-column:1;align-self:end;justify-self:start}
+.plan.venuel .vl-lede{color:var(--mist);margin:6px 0 0;font-size:17px;line-height:1.45}
+.plan.venuel a:not(.btn){color:var(--sky)}
+@media(max-width:760px){.plan.venuel{grid-template-columns:1fr}.plan.venuel .btn{grid-column:auto;justify-self:stretch}}

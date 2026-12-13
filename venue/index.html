@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flo venue licence</title>
+<meta name="description" content="See which rooms are running Flo right now, and manage the Macs on your venue licence.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0f24">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .ven{max-width:880px;margin:0 auto;padding:28px 16px 70px}
+  .ven h1{font-size:clamp(30px,6vw,50px);line-height:1.05;margin:18px 0 8px;letter-spacing:-.02em}
+  .ven .lede{color:var(--dim);max-width:62ch;margin:0 0 22px}
+  .keyrow{display:flex;gap:10px;flex-wrap:wrap}
+  .keyrow input{flex:1 1 320px;min-width:0;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(10,15,36,.7);color:var(--mist);font:500 16px/1.2 var(--font-b);letter-spacing:.02em}
+  .keyrow input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+  .keyrow label{flex-basis:100%;font-weight:600}
+  .vmsg{min-height:22px;color:var(--dim);margin:10px 0 0;font-size:14.5px} .vmsg.err{color:#ff8a96}
+  .board{display:none;margin-top:22px} .board.on{display:block}
+  .meter{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .meter b{font:800 clamp(44px,9vw,72px)/1 var(--font-d);letter-spacing:-.03em;color:var(--teal);font-variant-numeric:tabular-nums}
+  .meter span{color:var(--dim);font-size:16px}
+  .slots{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 26px}
+  .slots i{width:34px;height:10px;border-radius:5px;background:rgba(176,196,255,.14)} .slots i.on{background:linear-gradient(90deg,var(--teal),var(--sky));box-shadow:0 0 12px -2px rgba(42,208,196,.7)}
+  .board h2{font-size:19px;margin:26px 0 10px}
+  .card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:16px;background:var(--glass);border:1px solid var(--line);margin-bottom:8px}
+  .card .who{min-width:0} .card .who b{display:block;font-size:16.5px} .card .who small{color:var(--dim);font-size:13.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .live{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--hl);white-space:nowrap}
+  .live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hl);box-shadow:0 0 10px var(--hl)}
+  .idle{font-size:13px;color:var(--dim);white-space:nowrap}
+  .card .acts{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .rm{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mist);font:600 14px var(--font-b);cursor:pointer}
+  .rm:hover{border-color:rgba(255,77,94,.6);color:#ff8a96} .rm.sure{background:#d6283b;border-color:#ff4d5e;color:#fff}
+  .rm:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+  .empty{color:var(--dim);padding:6px 2px}
+  .fine{color:var(--dim);font-size:13.5px;max-width:68ch;margin-top:34px}
+  @media(max-width:560px){.card{flex-direction:column;align-items:flex-start}.card .acts{width:100%;justify-content:space-between}}
+</style></head><body>
+<main class="ven">
+  <a class="logo" href="/"><img src="/icon-128.png" alt="" width="34" height="34">Flo</a>
+  <h1>Your venue's rooms</h1>
+  <p class="lede">Enter your venue licence key to see which rooms are running a show right now, and every Mac that uses the licence. Take a Mac off when it leaves the building.</p>
+  <form class="keyrow" id="f" autocomplete="off">
+    <label for="key">Venue licence key</label>
+    <input id="key" name="key" type="password" spellcheck="false" placeholder="FLO-VENUE-…" required>
+    <button class="btn go" type="submit">Show my rooms</button>
+  </form>
+  <p class="vmsg" id="msg" role="status"></p>
+  <div class="board" id="board" aria-live="polite">
+    <div class="meter"><b id="inuse">0</b><span id="of">of 0 rooms running a show now</span></div>
+    <div class="slots" id="slots" aria-hidden="true"></div>
+    <h2>Running now</h2><div id="rooms"></div>
+    <h2>Macs on this licence</h2><div id="macs"></div>
+  </div>
+  <p class="fine">This page updates every 30 seconds. Your key stays in this browser tab only and is sent straight to Flo's licence service. Each room can run a main and a backup Mac. A Mac you take off can't run full Flo again until someone enters the key on it. To add a Mac, enter the key in Flo on that Mac (Menu, Tools, Licence).</p>
+</main>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); }, api = null, key = '', timer = null;
+  try { key = sessionStorage.getItem('floVenueKey') || ''; } catch (e) {}
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var ago = function (t) { var m = Math.round((Date.now() - t) / 60000); if (m < 2) return 'just now'; if (m < 60) return m + ' minutes ago'; var h = Math.round(m / 60); if (h < 36) return h + (h === 1 ? ' hour ago' : ' hours ago'); var d = Math.round(h / 24); return d + (d === 1 ? ' day ago' : ' days ago'); };
+  var hm = function (t) { return new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
+  function base() {
+    var q = new URLSearchParams(location.search).get('api'); if (q) return Promise.resolve(q.replace(/\/+$/, ''));
+    if (api) return Promise.resolve(api);
+    return fetch('/codes.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { api = String(j.api).replace(/\/+$/, ''); return api; });
+  }
+  function post(path, body) { return base().then(function (b) { return fetch(b + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); }).then(function (r) { return r.json(); }); }
+  function say(t, err) { var m = $('#msg'); m.textContent = t || ''; m.className = 'vmsg' + (err ? ' err' : ''); }
+  function draw(j) {
+    $('#board').classList.add('on');
+    $('#inuse').textContent = j.inUse; $('#of').textContent = 'of ' + j.rooms + (j.rooms === 1 ? ' room' : ' rooms') + ' running a show now';
+    var s = ''; for (var i = 0; i < j.rooms; i++) s += '<i' + (i < j.inUse ? ' class="on"' : '') + '></i>'; $('#slots').innerHTML = s;
+    $('#rooms').innerHTML = j.live.length ? j.live.map(function (r) { return '<div class="card"><div class="who"><b>' + esc(r.room) + '</b><small>' + esc(r.show || 'A show') + ' · since ' + hm(r.since) + (r.macs > 1 ? ' · main and backup Mac' : '') + '</small></div><span class="live">Live</span></div>'; }).join('') : '<p class="empty">No room is running a show right now.</p>';
+    $('#macs').innerHTML = j.macs.map(function (m) { return '<div class="card"><div class="who"><b>' + esc(m.room) + '</b><small>' + (m.on ? 'Running ' + esc(m.show || 'a show') : 'Last seen ' + ago(m.seen) + (m.show ? ' · ' + esc(m.show) : '')) + '</small></div><div class="acts">' + (m.on ? '<span class="live">Live</span>' : '<span class="idle">Idle</span>') + '<button class="rm" type="button" data-id="' + esc(m.id) + '">Take off licence</button></div></div>'; }).join('');
+  }
+  function load(quiet) {
+    if (!key) return;
+    if (!quiet) say('Checking…');
+    return post('/v1/venue', { key: key }).then(function (j) {
+      if (j.error) { say(j.error, true); $('#board').classList.remove('on'); clearInterval(timer); return; }
+      if (!quiet) say('Updated ' + hm(Date.now()) + '.'); draw(j);
+      try { sessionStorage.setItem('floVenueKey', key); } catch (e) {}
+      clearInterval(timer); timer = setInterval(function () { load(true); }, 30000);
+    }).catch(function () { say('Could not reach Flo\'s licence service. Check your internet connection and try again.', true); });
+  }
+  $('#f').addEventListener('submit', function (e) { e.preventDefault(); key = $('#key').value.trim(); load(); });
+  $('#macs').addEventListener('click', function (e) {
+    var b = e.target.closest('.rm'); if (!b) return;
+    if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Take it off?'; setTimeout(function () { b.classList.remove('sure'); b.textContent = 'Take off licence'; }, 4000); return; }
+    b.disabled = true; b.textContent = 'Taking off…';
+    post('/v1/venue/remove', { key: key, id: b.dataset.id }).then(function (j) { if (j.error) say(j.error, true); else say('That Mac is off the licence. It drops to Flo Lite next time it checks in.'); load(true); });
+  });
+  if (key) { $('#key').value = key; load(); }
+})();
+</script>
+</body></html>
