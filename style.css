@@ -35,6 +35,8 @@ main{overflow-x:clip}
 
 /* glass header */
 .top{position:sticky;top:0;z-index:50;padding:12px 0}
+/* a strip of page colour above the bar, fading out behind it, so text scrolling up never shows over it */
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(50% + 12px);background:linear-gradient(#0a0f24 0,#0a0f24 12px,rgba(10,15,36,0));pointer-events:none;z-index:-1}
 .top .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 10px 9px 14px;border-radius:20px;background:rgba(13,19,44,.55);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 10px 30px -12px rgba(0,0,0,.6);transition:background .3s}
 .top.scrolled .bar{background:rgba(13,19,44,.78)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-d);font-weight:800;font-size:24px;letter-spacing:-.02em}
