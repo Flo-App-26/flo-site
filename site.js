@@ -139,3 +139,22 @@
   var cd = $('#cd'), left = 299;
   if (cd && !calm) setInterval(function () { left = left <= 240 ? 299 : left - 1; cd.textContent = '0' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); }, 1000);
 })();
+
+// Email links: many computers have no mail app set up, so a mailto link does nothing. Copy the address as well,
+// and say so, then still try to open the mail app.
+(function () {
+  var tip = null, t = 0;
+  function say(msg) {
+    if (!tip) { tip = document.createElement('div'); tip.setAttribute('role', 'status');
+      tip.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:999;padding:12px 18px;border-radius:14px;background:#111938;color:#e9eeff;border:1px solid rgba(42,208,196,.5);box-shadow:0 12px 30px -10px rgba(0,0,0,.6);font:500 15px/1.4 Geist,system-ui,sans-serif;max-width:calc(100vw - 32px);text-align:center';
+      document.body.appendChild(tip); }
+    tip.textContent = msg; tip.style.opacity = '1'; clearTimeout(t); t = setTimeout(function () { tip.style.opacity = '0'; }, 4500);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]'); if (!a) return;
+    var addr = a.getAttribute('href').slice(7).split('?')[0];
+    var done = function () { say(addr + ' is copied. Paste it into your email if your mail app doesn’t open.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(done, function () { say('Email us at ' + addr); });
+    else say('Email us at ' + addr);
+  });
+})();
