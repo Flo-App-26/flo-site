@@ -253,3 +253,15 @@ footer nav{display:flex;gap:20px}footer a{color:var(--dim);text-decoration:none}
 .press .shots .logo-fig img{width:120px;border:0;box-shadow:none;border-radius:26px}
 .press figcaption{color:var(--dim);font-size:14px;margin-top:8px}
 @media(max-width:640px){.press .shots{grid-template-columns:1fr}.press .facts th{width:auto;white-space:normal}}
+
+.tile.w6{grid-column:span 6}
+.tile.dialt{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.tile.dialt .viz{height:auto;margin:0}
+.dialpad{display:flex;align-items:center;gap:18px;padding:14px 18px;border-radius:22px;background:#0a0f22;border:1px solid var(--line)}
+.dial{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2a3566,#121a3a 70%);border:2px solid #34407a;position:relative;animation:dialturn 6s ease-in-out infinite}
+.dial i{position:absolute;left:50%;top:9px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:#2ad0c4}
+.dialpad .keys{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dialpad .keys b{display:grid;place-items:center;width:58px;height:40px;border-radius:9px;background:#151d40;border:1px solid #2c3770;color:var(--dim);font:600 12px/1 inherit}
+@keyframes dialturn{0%,100%{transform:rotate(-40deg)}50%{transform:rotate(80deg)}}
+@media (prefers-reduced-motion:reduce){.dial{animation:none}}
+@media (max-width:760px){.tile.w6{grid-column:span 2}.tile.dialt{grid-template-columns:1fr;gap:18px}}
