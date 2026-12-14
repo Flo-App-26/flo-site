@@ -240,3 +240,16 @@ footer nav{display:flex;gap:20px}footer a{color:var(--dim);text-decoration:none}
 .plan.venuel .vl-lede{color:var(--mist);margin:6px 0 0;font-size:17px;line-height:1.45}
 .plan.venuel a:not(.btn){color:var(--sky)}
 @media(max-width:760px){.plan.venuel{grid-template-columns:1fr}.plan.venuel .btn{grid-column:auto;justify-self:stretch}}
+
+/* press kit */
+.doc.press{max-width:880px}
+.press .facts{width:100%;border-collapse:collapse;margin-top:10px}
+.press .facts th,.press .facts td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+.press .facts th{color:var(--mist);font-weight:600;width:130px;white-space:nowrap}
+.press .facts td{color:var(--dim)}
+.press .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:14px}
+.press .shots figure{margin:0}
+.press .shots img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.press .shots .logo-fig img{width:120px;border:0;box-shadow:none;border-radius:26px}
+.press figcaption{color:var(--dim);font-size:14px;margin-top:8px}
+@media(max-width:640px){.press .shots{grid-template-columns:1fr}.press .facts th{width:auto;white-space:normal}}
