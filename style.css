@@ -268,3 +268,4 @@ footer nav{display:flex;gap:20px}footer a{color:var(--dim);text-decoration:none}
 @media (prefers-reduced-motion:reduce){.dial{animation:none}}
 @media (max-width:760px){.tile.w6{grid-column:span 2}.tile.dialt{grid-template-columns:1fr;gap:18px}}
 #pricing .trial,#pricing .plan.venuel{max-width:1100px}
+@media (max-width:640px){.price.three{grid-template-columns:1fr}}
