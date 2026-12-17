@@ -269,3 +269,10 @@ footer nav{display:flex;gap:20px}footer a{color:var(--dim);text-decoration:none}
 @media (max-width:760px){.tile.w6{grid-column:span 2}.tile.dialt{grid-template-columns:1fr;gap:18px}}
 #pricing .trial,#pricing .plan.venuel{max-width:1100px}
 @media (max-width:640px){.price.three{grid-template-columns:1fr}}
+
+/* Show-Flo: Apple's App Store badge (as supplied, at least 40px tall with clear space) and a QR code for desktop visitors */
+.appget{display:flex;align-items:center;gap:18px;flex:none}
+.appget .qr{width:96px;height:96px;border-radius:10px;display:block}
+.asbadge{display:block;padding:12px 0;line-height:0}
+.asbadge img{height:50px;width:auto;display:block}
+@media (hover:none) and (pointer:coarse),(max-width:640px){.appget .qr{display:none}}
