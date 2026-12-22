@@ -11,6 +11,13 @@
     el.href = MS; el.setAttribute('data-win', ''); if (el.classList.contains('btn')) el.classList.add('win');
     if (/Download for Mac/.test(el.textContent)) el.lastChild.textContent = el.lastChild.textContent.replace('Download for Mac', 'Download for Windows');
   });
+  // ---- Download for Windows clicks are counted (the Microsoft Store doesn't share its numbers); only a tally per day
+  var API = 'https://flo-codes.flo-app.workers.dev';
+  fetch('/codes.json').then(function (r) { return r.json(); }).then(function (c) { if (c && c.api) API = String(c.api).replace(/\/+$/, ''); }).catch(function () {});
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="get.microsoft.com/installer"]'); if (!a) return;
+    try { navigator.sendBeacon(API + '/v1/dl', '{"os":"win"}'); } catch (err) {}
+  }, true);
   // ---- downloads: point every [data-dl] link straight at the newest .dmg. Falls back to the release page.
   fetch('https://api.github.com/repos/Flo-App-26/flo-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
     .then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {

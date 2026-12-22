@@ -27,6 +27,11 @@
   .num b{display:block;font:800 clamp(28px,4.6vw,40px)/1.05 var(--font-d);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .num span{color:var(--dim);font-size:14px}
   .num.big{grid-column:span 2} .num.big b{font-size:clamp(40px,8vw,64px);color:var(--teal)}
+  .per{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin:0 0 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+  .per button{border:0;background:none;color:var(--dim);font:600 13px/1 var(--font-b);padding:7px 12px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+  .per button:hover{color:#fff}
+  .per button.on{background:linear-gradient(135deg,var(--teal),var(--blue,#4f8cff));color:#06201d}
+  .per button:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .countries{margin-top:18px}
   .countries h2{font-size:18px;margin:0 0 8px}
   .crow{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:15px}
@@ -46,11 +51,9 @@
     <div class="globe" id="globe"><svg id="svg" viewBox="0 0 600 600" role="img" aria-label="Globe showing where Flo is used"></svg><div class="tip" id="tip"></div></div>
     <div>
       <div class="nums">
-        <div class="num big"><b id="nMonth">–</b><span>days of Flo use in the last 30 days (each device counts once a day)</span></div>
-        <div class="num"><b id="nToday">–</b><span>devices today</span></div>
-        <div class="num"><b id="nWeek">–</b><span>days of use this week</span></div>
+        <div class="num big"><div class="per" role="radiogroup" aria-label="Period"><button type="button" data-p="today" role="radio">Day</button><button type="button" data-p="week" role="radio">Week</button><button type="button" data-p="month" role="radio" class="on" aria-checked="true">Month</button><button type="button" data-p="year" role="radio">Year</button><button type="button" data-p="ever" role="radio">All time</button></div><b id="nMonth">–</b><span id="nLabel">days of Flo use in the last 30 days (each device counts once a day)</span></div>
         <div class="num"><b id="nInstalls">–</b><span>devices counted since 13 Dec 2026</span></div>
-        <div class="num"><b id="nDl">–</b><span>Mac downloads (Windows comes from the Microsoft Store)</span></div>
+        <div class="num"><b id="nDl">–</b><span>downloads</span></div>
       </div>
       <div class="countries"><h2>Countries this month</h2><div id="clist"></div><div class="state" id="state">Loading…</div></div>
     </div>
@@ -88,10 +91,15 @@
   let st = null; try { st = await (await fetch(String(api).replace(/\/+$/, '') + '/v1/stats', { cache: 'no-store' })).json(); } catch (e) {}
   if (!st) { $('#state').textContent = 'The count isn’t reachable right now. Try again in a minute.'; st = { cities: [], countries: [] }; }
   else $('#state').textContent = st.countries.length ? '' : 'No devices counted yet. The first ones will appear here.';
-  countUp($('#nMonth'), st.month); countUp($('#nToday'), st.today); countUp($('#nWeek'), st.week); countUp($('#nInstalls'), st.installs);
+  // the big number: days of use over the period picked (each device counts once a day)
+  const PER = { today: 'days of Flo use today (each device counts once a day)', week: 'days of Flo use in the last 7 days (each device counts once a day)', month: 'days of Flo use in the last 30 days (each device counts once a day)', year: 'days of Flo use in the last year (each device counts once a day)', ever: 'days of Flo use since 13 Dec 2026 (each device counts once a day)' };
+  const pick = p => { document.querySelectorAll('.per button').forEach(b => { const on = b.dataset.p === p; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); $('#nLabel').textContent = PER[p]; countUp($('#nMonth'), st[p] != null ? st[p] : p === 'ever' ? st.month : 0); };
+  document.querySelectorAll('.per button').forEach(b => b.onclick = () => pick(b.dataset.p));
+  pick('month'); countUp($('#nInstalls'), st.installs);
   fetch('https://api.github.com/repos/Flo-App-26/flo-releases/releases?per_page=100').then(r => r.json()).then(rs => {
-    let n = 0; for (const r of rs || []) for (const a of r.assets || []) if (/\.dmg$/i.test(a.name)) n += a.download_count || 0; countUp($('#nDl'), n);
-  }).catch(() => { $('#nDl').textContent = '–'; });
+    // Mac downloads (from GitHub) plus clicks on the website's Download for Windows button
+    let n = 0; for (const r of rs || []) for (const a of r.assets || []) if (/\.dmg$/i.test(a.name)) n += a.download_count || 0; countUp($('#nDl'), n + ((st.downloads && st.downloads.win) || 0));
+  }).catch(() => { countUp($('#nDl'), (st.downloads && st.downloads.win) || 0); });
 
   const top = (st.countries || []).filter(c => c.country !== 'XX').slice(0, 8), max = Math.max(1, ...top.map(c => c.active));
   $('#clist').innerHTML = top.map(c => '<div class="crow"><i>' + flag(c.country) + '</i><div>' + cname(c.country) + '<div class="bar" style="--w:' + (c.active / max) + '"></div></div><small>' + c.active.toLocaleString() + '</small></div>').join('');
