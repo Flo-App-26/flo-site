@@ -6,7 +6,7 @@
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
   // ---- on Windows the main download buttons go to Flo in the Microsoft Store (links marked data-mac stay on the Mac app)
-  var MS = 'https://apps.microsoft.com/detail/9P3PD3SMT5SX?mode=direct&cid=flo-site';
+  var MS = 'https://get.microsoft.com/installer/download/9P3PD3SMT5SX?cid=flo-site';
   if (/Windows/i.test(navigator.userAgent)) $$('[data-dl="arm64"]:not([data-mac])').forEach(function (el) {
     el.href = MS; el.setAttribute('data-win', ''); if (el.classList.contains('btn')) el.classList.add('win');
     if (/Download for Mac/.test(el.textContent)) el.lastChild.textContent = el.lastChild.textContent.replace('Download for Mac', 'Download for Windows');
