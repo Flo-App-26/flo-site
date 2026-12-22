@@ -5,6 +5,12 @@
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
+  // ---- on Windows the main download buttons go to Flo in the Microsoft Store (links marked data-mac stay on the Mac app)
+  var MS = 'https://apps.microsoft.com/detail/9P3PD3SMT5SX?mode=direct&cid=flo-site';
+  if (/Windows/i.test(navigator.userAgent)) $$('[data-dl="arm64"]:not([data-mac])').forEach(function (el) {
+    el.href = MS; el.setAttribute('data-win', '');
+    if (/Download for Mac/.test(el.textContent)) el.lastChild.textContent = el.lastChild.textContent.replace('Download for Mac', 'Get it from the Microsoft Store');
+  });
   // ---- downloads: point every [data-dl] link straight at the newest .dmg. Falls back to the release page.
   fetch('https://api.github.com/repos/Flo-App-26/flo-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
     .then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
@@ -14,7 +20,7 @@
         if (!/\.dmg$/i.test(a.name)) return;
         if (/arm64/i.test(a.name)) url.arm64 = a.browser_download_url; else url.x64 = a.browser_download_url;
       });
-      $$('[data-dl]').forEach(function (el) { var u = url[el.getAttribute('data-dl')]; if (u) el.href = u; });
+      $$('[data-dl]:not([data-win])').forEach(function (el) { var u = url[el.getAttribute('data-dl')]; if (u) el.href = u; });
     }).catch(function () {});
 
   // ---- glass header firms up once you scroll

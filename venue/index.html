@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Flo venue licence</title>
-<meta name="description" content="See which rooms are running Flo right now, and manage the Macs on your venue licence.">
+<meta name="description" content="See which rooms are running Flo right now, and manage the computers on your venue licence.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a0f24">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -39,7 +39,7 @@
 <main class="ven">
   <a class="logo" href="/"><img src="/icon-128.png" alt="" width="34" height="34">Flo</a>
   <h1>Your venue's rooms</h1>
-  <p class="lede">Enter your venue licence key to see which rooms are running a show right now, and every Mac that uses the licence. Take a Mac off when it leaves the building.</p>
+  <p class="lede">Enter your venue licence key to see which rooms are running a show right now, and every computer that uses the licence. Take a computer off when it leaves the building.</p>
   <form class="keyrow" id="f" autocomplete="off">
     <label for="key">Venue licence key</label>
     <input id="key" name="key" type="password" spellcheck="false" placeholder="FLO-VENUE-…" required>
@@ -50,9 +50,9 @@
     <div class="meter"><b id="inuse">0</b><span id="of">of 0 rooms running a show now</span></div>
     <div class="slots" id="slots" aria-hidden="true"></div>
     <h2>Running now</h2><div id="rooms"></div>
-    <h2>Macs on this licence</h2><div id="macs"></div>
+    <h2>Computers on this licence</h2><div id="macs"></div>
   </div>
-  <p class="fine">This page updates every 30 seconds. Your key stays in this browser tab only and is sent straight to Flo's licence service. Each room can run a main and a backup Mac. A Mac you take off can't run full Flo again until someone enters the key on it. To add a Mac, enter the key in Flo on that Mac (Menu, Tools, Licence).</p>
+  <p class="fine">This page updates every 30 seconds. Your key stays in this browser tab only and is sent straight to Flo's licence service. Each room can run a main and a backup computer. A computer you take off can't run full Flo again until someone enters the key on it. To add a Mac, enter the key in Flo on that Mac (Menu, Tools, Licence).</p>
 </main>
 <script>
 (function () {
@@ -72,7 +72,7 @@
     $('#board').classList.add('on');
     $('#inuse').textContent = j.inUse; $('#of').textContent = 'of ' + j.rooms + (j.rooms === 1 ? ' room' : ' rooms') + ' running a show now';
     var s = ''; for (var i = 0; i < j.rooms; i++) s += '<i' + (i < j.inUse ? ' class="on"' : '') + '></i>'; $('#slots').innerHTML = s;
-    $('#rooms').innerHTML = j.live.length ? j.live.map(function (r) { return '<div class="card"><div class="who"><b>' + esc(r.room) + '</b><small>' + esc(r.show || 'A show') + ' · since ' + hm(r.since) + (r.macs > 1 ? ' · main and backup Mac' : '') + '</small></div><span class="live">Live</span></div>'; }).join('') : '<p class="empty">No room is running a show right now.</p>';
+    $('#rooms').innerHTML = j.live.length ? j.live.map(function (r) { return '<div class="card"><div class="who"><b>' + esc(r.room) + '</b><small>' + esc(r.show || 'A show') + ' · since ' + hm(r.since) + (r.macs > 1 ? ' · main and backup computer' : '') + '</small></div><span class="live">Live</span></div>'; }).join('') : '<p class="empty">No room is running a show right now.</p>';
     $('#macs').innerHTML = j.macs.map(function (m) { return '<div class="card"><div class="who"><b>' + esc(m.room) + '</b><small>' + (m.on ? 'Running ' + esc(m.show || 'a show') : 'Last seen ' + ago(m.seen) + (m.show ? ' · ' + esc(m.show) : '')) + '</small></div><div class="acts">' + (m.on ? '<span class="live">Live</span>' : '<span class="idle">Idle</span>') + '<button class="rm" type="button" data-id="' + esc(m.id) + '">Take off licence</button></div></div>'; }).join('');
   }
   function load(quiet) {
@@ -90,7 +90,7 @@
     var b = e.target.closest('.rm'); if (!b) return;
     if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Take it off?'; setTimeout(function () { b.classList.remove('sure'); b.textContent = 'Take off licence'; }, 4000); return; }
     b.disabled = true; b.textContent = 'Taking off…';
-    post('/v1/venue/remove', { key: key, id: b.dataset.id }).then(function (j) { if (j.error) say(j.error, true); else say('That Mac is off the licence. It drops to Flo Lite next time it checks in.'); load(true); });
+    post('/v1/venue/remove', { key: key, id: b.dataset.id }).then(function (j) { if (j.error) say(j.error, true); else say('That computer is off the licence. It drops to Flo Lite next time it checks in.'); load(true); });
   });
   if (key) { $('#key').value = key; load(); }
 })();
