@@ -44,7 +44,8 @@ main{overflow-x:clip}
 .top nav{display:flex;align-items:center;gap:4px}
 .top nav a{text-decoration:none;color:var(--dim);font-weight:500;font-size:15px;padding:8px 12px;border-radius:12px;transition:color .2s,background .2s}
 .top nav a:hover{color:var(--mist);background:rgba(255,255,255,.06)}
-.top nav a.dl{color:#06201d;background:linear-gradient(135deg,var(--teal),var(--blue));font-weight:700;margin-left:6px}
+.top nav a.dl{color:#06201d;background:linear-gradient(135deg,var(--teal),var(--blue));font-weight:700;margin-left:6px;display:inline-grid;place-items:center;width:42px;height:38px;padding:0}
+.top nav a.dl svg{width:20px;height:20px;display:block}
 .top nav a.dl:hover{color:#06201d;filter:brightness(1.08)}
 
 /* buttons */
@@ -277,8 +278,9 @@ footer nav{display:flex;gap:20px}footer a{color:var(--dim);text-decoration:none}
 .asbadge img{height:50px;width:auto;display:block}
 @media (hover:none) and (pointer:coarse),(max-width:640px){.appget .qr{display:none}}
 
-/* Microsoft Store badge (Microsoft's own artwork, linked from Microsoft) */
-.msbadge{display:block;flex:none;line-height:0}
-.msbadge img{height:50px;width:auto;display:block}
-@media (max-width:640px){.appget .msbadge{display:none}}
-.msbadge.txt{line-height:1.2;padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:600;text-decoration:none}
+/* Windows gets its own shade of the brand gradient, blue to violet, so Mac and Windows read apart at a glance */
+.btn.go.win{background:linear-gradient(135deg,var(--blue),#8b6cff);box-shadow:0 12px 34px -10px rgba(120,110,255,.65)}
+.btn.go.win:hover{box-shadow:0 18px 40px -10px rgba(120,110,255,.8)}
+/* the two app download buttons are the same width */
+.dlrow .btn.go{width:262px;justify-content:center}
+@media(max-width:640px){.dlrow .btn.go{width:auto}}
