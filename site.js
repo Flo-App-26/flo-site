@@ -18,6 +18,18 @@
     var a = e.target.closest && e.target.closest('a[href*="get.microsoft.com/installer"]'); if (!a) return;
     try { navigator.sendBeacon(API + '/v1/dl', '{"os":"win"}'); } catch (err) {}
   }, true);
+  // Is this an Intel Mac? Browsers on a Mac all say "Intel" in their name, so look at the graphics instead:
+  // Apple silicon's graphics name itself and handle ASTC textures, an Intel Mac's don't.
+  function intelMac() {
+    if (!/Mac/.test(navigator.platform || '') || navigator.maxTouchPoints > 1) return false;
+    try {
+      var c = document.createElement('canvas'), gl = c.getContext('webgl') || c.getContext('experimental-webgl'); if (!gl) return false;
+      var d = gl.getExtension('WEBGL_debug_renderer_info'), r = d ? String(gl.getParameter(d.UNMASKED_RENDERER_WEBGL) || '') : '';
+      if (/Apple M\d|Apple GPU/i.test(r) && !/Intel|AMD|Radeon|NVIDIA/i.test(r)) return !gl.getExtension('WEBGL_compressed_texture_astc');
+      if (/Intel|AMD|Radeon|NVIDIA|GeForce/i.test(r)) return true;
+      return !gl.getExtension('WEBGL_compressed_texture_astc');
+    } catch (e) { return false; }
+  }
   // ---- downloads: point every [data-dl] link straight at the newest .dmg. Falls back to the release page.
   fetch('https://api.github.com/repos/Flo-App-26/flo-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
     .then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
@@ -27,7 +39,9 @@
         if (!/\.dmg$/i.test(a.name)) return;
         if (/arm64/i.test(a.name)) url.arm64 = a.browser_download_url; else url.x64 = a.browser_download_url;
       });
-      $$('[data-dl]:not([data-win])').forEach(function (el) { var u = url[el.getAttribute('data-dl')]; if (u) el.href = u; });
+      // an older Intel Mac gets the Intel version from the main buttons too
+      var intel = intelMac();
+      $$('[data-dl]:not([data-win])').forEach(function (el) { var k = el.getAttribute('data-dl'); if (intel && k === 'arm64') k = 'x64'; var u = url[k]; if (u) el.href = u; });
     }).catch(function () {});
 
   // ---- glass header firms up once you scroll
