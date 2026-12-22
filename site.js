@@ -9,7 +9,7 @@
   var MS = 'https://apps.microsoft.com/detail/9P3PD3SMT5SX?mode=direct&cid=flo-site';
   if (/Windows/i.test(navigator.userAgent)) $$('[data-dl="arm64"]:not([data-mac])').forEach(function (el) {
     el.href = MS; el.setAttribute('data-win', '');
-    if (/Download for Mac/.test(el.textContent)) el.lastChild.textContent = el.lastChild.textContent.replace('Download for Mac', 'Get it from the Microsoft Store');
+    if (/Download for Mac/.test(el.textContent)) el.lastChild.textContent = el.lastChild.textContent.replace('Download for Mac', 'Download for Windows');
   });
   // ---- downloads: point every [data-dl] link straight at the newest .dmg. Falls back to the release page.
   fetch('https://api.github.com/repos/Flo-App-26/flo-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
