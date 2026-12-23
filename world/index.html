@@ -38,6 +38,7 @@
   .crow{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:15px}
   .crow i{font-style:normal;font-size:20px;line-height:1}
   .bar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--sky));margin-top:4px;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .capps{display:block;color:var(--dim);font-size:12.5px;margin-top:1px}
   .crow small{color:var(--dim);font-variant-numeric:tabular-nums}
   .fine{color:var(--dim);font-size:13.5px;max-width:70ch;margin-top:34px}
   .state{color:var(--dim);font-size:14px;min-height:20px}
@@ -102,8 +103,11 @@
     let n = 0; for (const r of rs || []) for (const a of r.assets || []) if (/\.dmg$/i.test(a.name)) n += a.download_count || 0; countUp($('#nDl'), n + ((st.downloads && st.downloads.win) || 0));
   }).catch(() => { countUp($('#nDl'), (st.downloads && st.downloads.win) || 0); });
 
+  // which apps each country used: Mac, Windows, iPhone or iPad
+  const APPN = { mac: 'Mac', win: 'Windows', ios: 'iPhone/iPad' };
+  const appsOf = c => { const a = c.apps || {}, l = Object.keys(APPN).filter(k => a[k]).map(k => APPN[k] + ' ' + a[k].toLocaleString()); return l.length ? '<span class="capps">' + l.join(', ') + '</span>' : ''; };
   const top = (st.countries || []).filter(c => c.country !== 'XX').slice(0, 8), max = Math.max(1, ...top.map(c => c.active));
-  $('#clist').innerHTML = top.map(c => '<div class="crow"><i>' + flag(c.country) + '</i><div>' + cname(c.country) + '<div class="bar" style="--w:' + (c.active / max) + '"></div></div><small>' + c.active.toLocaleString() + '</small></div>').join('');
+  $('#clist').innerHTML = top.map(c => '<div class="crow"><i>' + flag(c.country) + '</i><div>' + cname(c.country) + appsOf(c) + '<div class="bar" style="--w:' + (c.active / max) + '"></div></div><small>' + c.active.toLocaleString() + '</small></div>').join('');
   requestAnimationFrame(() => document.querySelectorAll('.bar').forEach(b => b.style.transform = 'scaleX(' + b.style.getPropertyValue('--w') + ')'));
 
   // countries glow by how busy they are
