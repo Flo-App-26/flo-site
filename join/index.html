@@ -17,17 +17,15 @@
   #go{width:100%;margin-top:14px;justify-content:center}
   #msg{min-height:24px;margin-top:16px;font-size:15px;color:var(--dim)}
   #msg.err{color:#ffb4bd} #msg.ok{color:#9ff0e8}
-  #where{display:grid;gap:10px;margin-top:14px}#where[hidden]{display:none}#where .btn{justify-content:center}
   .jfine{margin-top:22px;font-size:13px;color:var(--dim)}
 </style></head><body>
 <main class="join"><div class="jcard">
   <a class="logo" href="/"><img src="/icon-128.png" alt="" width="34" height="34">Flo</a>
   <h1>Join a show</h1>
-  <p>Type the show code from your host. You'll need to be on the venue's wifi, unless your host has 5G switched on.</p>
+  <p>Type the show code from your host. Best on the venue's wifi. From anywhere else, you'll need the PIN too.</p>
   <form id="f" autocomplete="off"><input id="code" maxlength="16" inputmode="text" autocapitalize="characters" spellcheck="false" aria-label="Show code" placeholder="CODE" required>
   <button class="btn go" id="go" type="submit">Join</button></form>
   <div id="msg" role="status" aria-live="polite"></div>
-  <div id="where" hidden><a class="btn go" id="wifi">On the venue’s WiFi</a><a class="btn go" id="far">Somewhere else, on 5G</a></div>
   <p class="jfine">Have the Flo app on iPhone or iPad? Type the same code in its finder.</p>
 </div></main>
 <script>
@@ -43,7 +41,6 @@
   function pick(urls) { var rank = function (u) { return /\/\/192\.168\./.test(u) ? 0 : /\/\/10\./.test(u) ? 1 : /\/\/172\./.test(u) ? 2 : /\.local:/.test(u) ? 4 : 3; }; return urls.slice().sort(function (a, b) { return rank(a) - rank(b); })[0]; }
   var live = '';
   function go() {
-    $('#where').hidden = true;
     var code = norm(input.value); if (code.length < 4) { say('Codes are at least 4 letters or numbers.', 'err'); return; }
     say('Looking for ' + code + '…'); $('#go').disabled = true;
     fetch('/codes.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (cfg) {
@@ -55,7 +52,8 @@
       var j = a[0], far = a[1] && a[1].on ? live + '/#' + code : '';
       $('#go').disabled = false;
       if (j.found && j.urls && j.urls.length) {
-        if (far) { say('Found ' + (j.name || code) + '. Where are you?', 'ok'); $('#wifi').href = pick(j.urls); $('#far').href = far; $('#where').hidden = false; return; }
+        // the host's show is on the internet too: that page knows who is on the host's WiFi, and sends them straight there
+        if (far) { say('Found ' + (j.name || code) + '. Opening…', 'ok'); location.href = far; return; }
         say('Found ' + (j.name || code) + '. Opening…', 'ok');
         location.href = pick(j.urls);
       } else if (far) location.href = far;

@@ -40,6 +40,33 @@
   .bar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--sky));margin-top:4px;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
   .capps{display:block;color:var(--dim);font-size:12.5px;margin-top:1px}
   .crow small{color:var(--dim);font-variant-numeric:tabular-nums}
+  /* how crews connect */
+  .conn{margin-top:64px;padding:clamp(22px,4vw,40px);border-radius:30px;background:var(--glass);border:1px solid var(--line)}
+  .conn .chead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .conn h2{margin:0;font:800 clamp(26px,4.4vw,40px)/1.08 var(--font-d);letter-spacing:-.02em}
+  .conn .per{margin:0}
+  .csent{margin:8px 0 26px;color:var(--dim);max-width:56ch}
+  .csent b{color:#fff}
+  .beam{display:flex;gap:5px;height:clamp(64px,9vw,92px)}
+  .beam i{position:relative;flex:0 1 0;min-width:0;border-radius:18px;background:var(--c);transition:flex-grow .9s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+  .beam i.nil{display:none}
+  .beam i::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 45%)}
+  .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 26px;margin-top:20px}
+  .way{padding-left:18px;position:relative}
+  .way::before{content:'';position:absolute;left:0;top:7px;bottom:7px;width:5px;border-radius:5px;background:var(--c)}
+  .way b{display:block;font:800 30px/1.1 var(--font-d);font-variant-numeric:tabular-nums}
+  .way span{font-size:15px}.way small{display:block;color:var(--dim);font-size:13.5px}
+  .cfacts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+  .cfacts b{display:block;font:800 clamp(24px,3.4vw,34px)/1.1 var(--font-d);font-variant-numeric:tabular-nums}
+  .cfacts span{color:var(--dim);font-size:14px}
+  .cdays{display:flex;align-items:flex-end;gap:clamp(2px,.6vw,6px);height:120px;margin-top:30px}
+  .cdays>div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;position:relative}
+  .cdays>div>i{display:block;background:var(--c);border-radius:3px}
+  .cdays>div:not(:has(i))::after{content:'';height:3px;border-radius:3px;background:rgba(176,196,255,.14)}
+  .caxis{display:flex;justify-content:space-between;margin-top:8px;color:var(--dim);font-size:13px}
+  .cwait{display:none;margin:0;color:var(--dim)}
+  .conn.empty .cwait{display:block}.conn.empty :is(.beam,.ways,.cfacts,.cdays,.caxis,.csent,.per){display:none}
+  @media (max-width:640px){.cfacts{grid-template-columns:1fr 1fr}.conn{margin-top:44px;border-radius:24px}}
   .fine{color:var(--dim);font-size:13.5px;max-width:70ch;margin-top:34px}
   .state{color:var(--dim);font-size:14px;min-height:20px}
   @media(max-width:820px){.stage{grid-template-columns:1fr}.globe{max-width:480px}}
@@ -60,7 +87,17 @@
       <div class="countries"><h2>Countries this month</h2><div id="clist"></div><div class="state" id="state">Loading…</div></div>
     </div>
   </div>
-  <p class="fine">How this is counted: each Flo app sends one anonymous message a day saying it was used. The count service keeps only a number per day and city, worked out from the connection. It never stores the address, a name, a device ID or anything about the show. A city appears only once at least three devices have used Flo there; quieter places count towards their country. Anyone can switch it off in Flo's menu. See the <a href="/privacy.html">privacy page</a>.</p>
+  <section class="conn empty" id="conn" aria-labelledby="connH">
+    <div class="chead"><h2 id="connH">How crews join the show</h2><div class="per" role="radiogroup" aria-label="Period for shows"><button type="button" data-c="week" role="radio">Week</button><button type="button" data-c="month" role="radio">Month</button><button type="button" data-c="year" role="radio">Year</button></div></div>
+    <p class="cwait" id="cwait">The first shows will appear here once crews are on Flo 0.51.</p>
+    <p class="csent" id="csent"></p>
+    <div class="beam" id="beam" role="img"></div>
+    <div class="ways" id="ways"></div>
+    <div class="cfacts" id="cfacts"></div>
+    <div class="cdays" id="cdays" role="img" aria-label="People joining each day over the last 30 days"></div>
+    <div class="caxis"><span>30 days ago</span><span>People joining each day</span><span>Today</span></div>
+  </section>
+  <p class="fine">How this is counted: each Flo app sends one anonymous message a day saying it was used. The count service keeps only a number per day and city, worked out from the connection. It never stores the address, a name, a device ID or anything about the show. A city appears only once at least three devices have used Flo there; quieter places count towards their country. For shows, Flo sends how many people joined and whether by WiFi, cable or 5G, with no names and nothing about the show. Anyone can switch it off in Flo's menu. See the <a href="/privacy.html">privacy page</a>.</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -102,6 +139,28 @@
     // Mac downloads (from GitHub) plus clicks on the website's Download for Windows button
     let n = 0; for (const r of rs || []) for (const a of r.assets || []) if (/\.dmg$/i.test(a.name)) n += a.download_count || 0; countUp($('#nDl'), n + ((st.downloads && st.downloads.win) || 0));
   }).catch(() => { countUp($('#nDl'), (st.downloads && st.downloads.win) || 0); });
+
+  // ---- how crews join: WiFi, cable or 5G, every show together
+  (async () => {
+    const WAY = [['wifi', 'WiFi', 'on the venue’s network', '#2ad0c4'], ['net', '5G or internet', 'from anywhere else', '#ffe14d'], ['cable', 'Cable', 'plugged in', '#5ad1ff'], ['other', 'Not known', 'in a web browser', '#56618c']];
+    let live = q.get('live'); if (!live) { try { live = (await (await fetch('/codes.json', { cache: 'no-store' })).json()).live; } catch (e) {} }
+    let d = null; try { d = await (await fetch(String(live).replace(/\/+$/, '') + '/v1/shows')).json(); } catch (e) {} if (!d) { $('#cwait').textContent = 'The count isn’t reachable right now. Try again in a minute.'; return; }
+    if (!d.year || !d.year.people) return; $('#conn').classList.remove('empty');
+    $('#beam').innerHTML = WAY.map(w => '<i style="--c:' + w[3] + '"></i>').join('');
+    const n = v => (v || 0).toLocaleString(), pl = (v, a, b) => n(v) + ' ' + (v === 1 ? a : b), PERN = { week: 'in the last 7 days', month: 'in the last 30 days', year: 'in the last year' };
+    const show = p => {
+      const x = d[p] || {}, t = x.people || 0, pc = v => t ? Math.round(v / t * 100) : 0; document.querySelectorAll('[data-c]').forEach(b => { const on = b.dataset.c === p; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+      $('#csent').innerHTML = t ? '<b>' + pl(t, 'person', 'people') + '</b> joined <b>' + pl(x.shows, 'show', 'shows') + '</b> ' + PERN[p] + '.' : 'No shows ' + PERN[p] + '.';
+      const on = WAY.filter(w => x[w[0]]); [...$('#beam').children].forEach((el, i) => { const v = x[WAY[i][0]] || 0; el.classList.toggle('nil', !v); requestAnimationFrame(() => { el.style.flexGrow = v; }); });
+      $('#beam').setAttribute('aria-label', on.map(w => w[1] + ' ' + pc(x[w[0]]) + '%').join(', '));
+      $('#ways').innerHTML = on.map(w => '<div class="way" style="--c:' + w[3] + '"><b>' + pc(x[w[0]]) + '%</b><span>' + w[1] + '</span><small>' + pl(x[w[0]], 'person', 'people') + ', ' + w[2] + '</small></div>').join('');
+      const hrs = Math.round((x.mins || 0) / 60); $('#cfacts').innerHTML = [[n(x.shows), 'shows run'], [t && x.shows ? (t / x.shows).toFixed(1).replace(/\.0$/, '') : '0', 'people on a typical show'], [n(x.peak), 'most on one show at once'], [n(hrs), hrs === 1 ? 'hour of shows' : 'hours of shows']].map(f => '<div><b>' + f[0] + '</b><span>' + f[1] + '</span></div>').join('');
+    };
+    document.querySelectorAll('[data-c]').forEach(b => { b.onclick = () => show(b.dataset.c); });
+    const by = Object.fromEntries((d.daily || []).map(r => [r.day, r])), days = [...Array(30)].map((_, i) => new Date(d.at - (29 - i) * 864e5).toISOString().slice(0, 10)), sum = r => r ? WAY.reduce((s, w) => s + (r[w[0]] || 0), 0) : 0, max = Math.max(1, ...days.map(k => sum(by[k])));
+    $('#cdays').innerHTML = days.map(k => { const r = by[k], s = sum(r); return '<div title="' + new Date(k + 'T12:00:00Z').toLocaleDateString([], { day: 'numeric', month: 'short' }) + ': ' + (s ? pl(s, 'person', 'people') + ', ' + pl(r.shows, 'show', 'shows') : 'no shows') + '">' + (r ? WAY.slice().reverse().filter(w => r[w[0]]).map(w => '<i style="--c:' + w[3] + ';height:' + (r[w[0]] / max * 88) + '%"></i>').join('') : '') + '</div>'; }).join('');
+    show(d.month.people ? 'month' : 'year');
+  })();
 
   // which apps each country used: Mac, Windows, iPhone or iPad
   const APPN = { mac: 'Mac', win: 'Windows', ios: 'iPhone/iPad' };
