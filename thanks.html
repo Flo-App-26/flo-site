@@ -4,7 +4,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Caveat:wght@700&display=swap">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css"><style>.fresh{margin:22px 0 26px;padding:22px 26px;border-radius:22px;background:linear-gradient(120deg,rgba(37,208,192,.16),rgba(63,107,255,.16));border:1px solid rgba(37,208,192,.38)}.fresh[hidden]{display:none}.doc .fresh h2{margin:0 0 6px}.doc .fresh p{margin:0}</style></head><body>
 <div class="lights" aria-hidden="true"><i class="l1" data-depth="-0.12"></i><i class="l2" data-depth="0.18"></i></div>
 <header class="top"><div class="wrap"><div class="bar">
 <a class="logo" href="/"><img src="icon-128.png" alt="" width="34" height="34">Flo</a>
@@ -12,6 +12,9 @@
 </div></div></header>
 <main><div class="wrap"><div class="doc">
 <h1>You're in. Thank you!</h1>
+<div class="fresh" id="fresh" hidden><h2>Thanks so much for choosing Flo!</h2><p>To make sure you're happy with it, we've started a fresh two-week trial before your card is charged. Have a great show.</p></div>
+<script>/* Monthly and Yearly only: their checkouts in Polar come back to /thanks.html?plan=sub. An Event pass is paid for straight away */
+if(new URLSearchParams(location.search).get('plan')==='sub')document.getElementById('fresh').hidden=false</script>
 <p class="lead">Your licence key is on its way to the email you used at checkout. It usually lands within a minute, so if it's not there, have a peek in your spam folder.</p>
 <h2>Three quick steps</h2>
 <ol class="steps">
