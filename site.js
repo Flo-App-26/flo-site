@@ -185,3 +185,11 @@
     else say('Email us at ' + addr);
   });
 })();
+
+// The film: nothing loads until it's played; then it has the browser's own controls. Back to its picture at the end.
+(function () {
+  var f = document.getElementById('film'); if (!f) return;
+  var v = f.querySelector('video'), b = f.querySelector('.play');
+  b.addEventListener('click', function () { f.classList.add('on'); v.controls = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); v.focus({ preventScroll: true }); });
+  v.addEventListener('ended', function () { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); v.controls = false; f.classList.remove('on'); v.load(); });
+})();
